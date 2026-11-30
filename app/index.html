@@ -180,7 +180,12 @@
           });
 
         result.hidden = false;
+        if (data.confidence < 0.60) {
+        status.textContent =
+            "Model bu tahminden emin değil. Mesajını daha açık yazarak tekrar deneyebilirsin.";
+        } else {
         status.textContent = "Tahmin tamamlandı.";
+        }
       } catch (error) {
         status.textContent = "Hata: " + error.message;
       } finally {
