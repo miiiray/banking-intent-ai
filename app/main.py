@@ -6,6 +6,8 @@ import tensorflow as tf
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
+from fastapi.responses import FileResponse
+
 
 # main.py, app klasöründe; models ise bir üst klasörde.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -95,3 +97,9 @@ def predict(data: PredictRequest):
         category=app.state.categories[predicted_index],
         confidence=float(probabilities[predicted_index]),
     )
+
+
+@app.get("/", response_class=FileResponse)
+def home():
+    html_path = Path(__file__).resolve().parent / "index.html"
+    return FileResponse(html_path)
