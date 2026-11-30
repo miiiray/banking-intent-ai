@@ -1,0 +1,208 @@
+[
+  {
+    "test": 1,
+    "text": "I left my wallet on the airport bus with my bank card inside.",
+    "expected": "lost_or_stolen_card",
+    "predicted": "lost_or_stolen_card",
+    "confidence": 0.343436598777771,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "lost_or_stolen_card",
+      "confidence": 0.343436598777771
+    }
+  },
+  {
+    "test": 2,
+    "text": "My new card arrived today. How do I activate it?",
+    "expected": "activate_my_card",
+    "predicted": "activate_my_card",
+    "confidence": 0.9998237490653992,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "activate_my_card",
+      "confidence": 0.9998237490653992
+    }
+  },
+  {
+    "test": 3,
+    "text": "The ATM kept my card and would not return it.",
+    "expected": "card_swallowed",
+    "predicted": "card_swallowed",
+    "confidence": 0.9850382208824158,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "card_swallowed",
+      "confidence": 0.9850382208824158
+    }
+  },
+  {
+    "test": 4,
+    "text": "I requested sixty pounds but the ATM only gave me twenty.",
+    "expected": "wrong_amount_of_cash_received",
+    "predicted": "wrong_amount_of_cash_received",
+    "confidence": 0.9999388456344604,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "wrong_amount_of_cash_received",
+      "confidence": 0.9999388456344604
+    }
+  },
+  {
+    "test": 5,
+    "text": "My card works when inserted, but tapping it does nothing.",
+    "expected": "contactless_not_working",
+    "predicted": "card_not_working",
+    "confidence": 0.4229992926120758,
+    "http_status": 200,
+    "passed": false,
+    "response": {
+      "category": "card_not_working",
+      "confidence": 0.4229992926120758
+    }
+  },
+  {
+    "test": 6,
+    "text": "I was charged twice for a single purchase at the bakery.",
+    "expected": "transaction_charged_twice",
+    "predicted": "transaction_charged_twice",
+    "confidence": 0.9999988079071045,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "transaction_charged_twice",
+      "confidence": 0.9999988079071045
+    }
+  },
+  {
+    "test": 7,
+    "text": "I moved yesterday. How can I update my home address?",
+    "expected": "edit_personal_details",
+    "predicted": "edit_personal_details",
+    "confidence": 0.9945785999298096,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "edit_personal_details",
+      "confidence": 0.9945785999298096
+    }
+  },
+  {
+    "test": 8,
+    "text": "Please tell me how to permanently close my account.",
+    "expected": "terminate_account",
+    "predicted": "terminate_account",
+    "confidence": 0.999920129776001,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "terminate_account",
+      "confidence": 0.999920129776001
+    }
+  },
+  {
+    "test": 9,
+    "text": "How can I exchange euros for pounds inside the app?",
+    "expected": "exchange_via_app",
+    "predicted": "card_payment_wrong_exchange_rate",
+    "confidence": 0.5948091149330139,
+    "http_status": 200,
+    "passed": false,
+    "response": {
+      "category": "card_payment_wrong_exchange_rate",
+      "confidence": 0.5948091149330139
+    }
+  },
+  {
+    "test": 10,
+    "text": "Why do you require me to verify my identity?",
+    "expected": "why_verify_identity",
+    "predicted": "why_verify_identity",
+    "confidence": 0.6584760546684265,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "why_verify_identity",
+      "confidence": 0.6584760546684265
+    }
+  },
+  {
+    "test": 11,
+    "text": "Which documents should I upload to verify my identity?",
+    "expected": "verify_my_identity",
+    "predicted": "verify_my_identity",
+    "confidence": 0.9729599952697754,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "verify_my_identity",
+      "confidence": 0.9729599952697754
+    }
+  },
+  {
+    "test": 12,
+    "text": "My card top-up is still pending after several hours.",
+    "expected": "pending_top_up",
+    "predicted": "pending_top_up",
+    "confidence": 0.9999179840087891,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "pending_top_up",
+      "confidence": 0.9999179840087891
+    }
+  },
+  {
+    "test": 13,
+    "text": "My attempt to top up by card failed. What should I do?",
+    "expected": "top_up_failed",
+    "predicted": "top_up_failed",
+    "confidence": 0.9811751246452332,
+    "http_status": 200,
+    "passed": true,
+    "response": {
+      "category": "top_up_failed",
+      "confidence": 0.9811751246452332
+    }
+  },
+  {
+    "test": 14,
+    "text": "",
+    "expected": null,
+    "predicted": null,
+    "confidence": null,
+    "http_status": 422,
+    "passed": true,
+    "response": {
+      "detail": [
+        {
+          "type": "string_too_short",
+          "loc": [
+            "body",
+            "text"
+          ],
+          "msg": "String should have at least 1 character",
+          "input": "",
+          "ctx": {
+            "min_length": 1
+          }
+        }
+      ]
+    }
+  },
+  {
+    "test": 15,
+    "text": "   ",
+    "expected": null,
+    "predicted": null,
+    "confidence": null,
+    "http_status": 422,
+    "passed": true,
+    "response": {
+      "detail": "Mesaj en az bir kelime içermeli."
+    }
+  }
+]
