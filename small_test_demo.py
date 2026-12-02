@@ -130,4 +130,4 @@ validation_ok = sum(r["passed"] for r in results[13:])
 
 print(f"\nKategori testleri: {correct}/13")
 print(f"Boş mesaj kontrolleri: {validation_ok}/2")
-print("Ayrıntılar demo_results.json dosyasına kaydedildi.")
+print("Ayrıntılar small_demo_results.json dosyasına kaydedildi.")
