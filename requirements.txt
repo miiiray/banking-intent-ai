@@ -1,4 +1,6 @@
-tensorflow
+tensorflow==2.21.0
 pandas
 scikit-learn
 matplotlib
+fastapi
+uvicorn
