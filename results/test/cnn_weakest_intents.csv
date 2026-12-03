@@ -1,0 +1,11 @@
+,precision,recall,f1-score,support
+topping_up_by_card,0.75,0.75,0.75,40.0
+transfer_not_received_by_recipient,0.75,0.75,0.75,40.0
+balance_not_updated_after_bank_transfer,0.711,0.8,0.753,40.0
+pending_transfer,0.848,0.7,0.767,40.0
+verify_my_identity,0.723,0.85,0.782,40.0
+card_payment_not_recognised,0.853,0.725,0.784,40.0
+why_verify_identity,0.903,0.7,0.789,40.0
+declined_card_payment,0.706,0.9,0.791,40.0
+compromised_card,0.816,0.775,0.795,40.0
+card_delivery_estimate,0.767,0.825,0.795,40.0

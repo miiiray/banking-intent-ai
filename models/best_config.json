@@ -1,0 +1,30 @@
+{
+  "rnn": {
+    "units": 128,
+    "dropout": 0.5,
+    "epochs_run": 21,
+    "best_epoch": 18,
+    "val_acc": 0.816
+  },
+  "lstm": {
+    "units": 64,
+    "dropout": 0.5,
+    "epochs_run": 16,
+    "best_epoch": 13,
+    "val_acc": 0.851
+  },
+  "gru": {
+    "units": 128,
+    "dropout": 0.3,
+    "epochs_run": 11,
+    "best_epoch": 8,
+    "val_acc": 0.837
+  },
+  "cnn": {
+    "units": 128,
+    "dropout": 0.5,
+    "epochs_run": 14,
+    "best_epoch": 11,
+    "val_acc": 0.883
+  }
+}
