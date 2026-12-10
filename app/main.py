@@ -40,10 +40,10 @@ async def lifespan(app: FastAPI):
     categories = config["categories"]
 
     if model.output_shape[-1] != len(categories):
-        raise ValueError("Model ile kategori sayısı uyuşmuyor.")
+        raise ValueError("The number of model outputs does not match the number of categories.")
 
     if model.input_shape[-1] != config["max_len"]:
-        raise ValueError("Model ile mesaj uzunluğu uyuşmuyor.")
+        raise ValueError("The model input length does not match max_len.")
 
     app.state.model = model
     app.state.vectorizer = vectorizer
@@ -62,7 +62,7 @@ class PredictRequest(BaseModel):
     text: str = Field(
         min_length=1,
         max_length=5000,
-        description="İngilizce bankacılık mesajı",
+        description="A banking message in English",
     )
 
 
@@ -82,7 +82,7 @@ def predict(data: PredictRequest):
     if not bool(tf.reduce_any(tokens != 0).numpy()):
         raise HTTPException(
             status_code=422,
-            detail="Mesaj en az bir kelime içermeli.",
+            detail="The message must contain at least one word.",
         )
 
     # Dropout kapalı şekilde tahmin üret.

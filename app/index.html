@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -97,12 +97,12 @@
   <main>
     <h1>Banking Intent AI</h1>
     <p>
-      Bankacılıkla ilgili mesajını İngilizce yaz.
-      Model mesajın kategorisini tahmin etsin.
+      Write a banking message in English.
+      The model will predict its intent.
     </p>
 
     <form id="predict-form">
-      <label for="message">Mesajın</label>
+      <label for="message">Your message</label>
 
       <textarea
         id="message"
@@ -112,16 +112,16 @@
       ></textarea>
 
       <button id="predict-button" type="submit">
-        Kategoriyi bul
+        Find intent
       </button>
     </form>
 
     <p id="status" role="status" aria-live="polite"></p>
 
-    <section id="result" aria-label="Tahmin sonucu" hidden>
-      <p><strong>Kategori:</strong> <span id="category"></span></p>
-      <p><strong>Güven skoru:</strong> <span id="confidence"></span></p>
-      <p>Güven skoru, tahminin doğru olduğunu garanti etmez.</p>
+    <section id="result" aria-label="Prediction result" hidden>
+      <p><strong>Intent:</strong> <span id="category"></span></p>
+      <p><strong>Confidence:</strong> <span id="confidence"></span></p>
+      <p>A high confidence score does not guarantee that the prediction is correct.</p>
     </section>
   </main>
 
@@ -142,14 +142,14 @@
       result.hidden = true;
 
       if (!text) {
-        status.textContent = "Lütfen bir mesaj yaz.";
+        status.textContent = "Please write a message.";
         message.focus();
         return;
       }
 
       button.disabled = true;
-      button.textContent = "Tahmin ediliyor...";
-      status.textContent = "Mesajın analiz ediliyor.";
+      button.textContent = "Predicting...";
+      status.textContent = "Analyzing your message...";
 
       try {
         // Mesajı mevcut FastAPI endpoint'ine gönder.
@@ -165,7 +165,7 @@
           const errorData = await response.json().catch(() => ({}));
           const detail = typeof errorData.detail === "string"
             ? errorData.detail
-            : "Tahmin alınamadı. Mesajını kontrol edip tekrar dene.";
+            : "Could not get a prediction. Please check your message and try again.";
 
           throw new Error(detail);
         }
@@ -174,23 +174,23 @@
 
         category.textContent = data.category;
         confidence.textContent =
-          "%" + (data.confidence * 100).toLocaleString("tr-TR", {
+          (data.confidence * 100).toLocaleString("en-US", {
             minimumFractionDigits: 2,
             maximumFractionDigits: 2
-          });
+          }) + "%";
 
         result.hidden = false;
         if (data.confidence < 0.60) {
-        status.textContent =
-            "Model bu tahminden emin değil. Mesajını daha açık yazarak tekrar deneyebilirsin.";
+          status.textContent =
+            "The model is not sure about this prediction. Try writing your message more clearly.";
         } else {
-        status.textContent = "Tahmin tamamlandı.";
+          status.textContent = "Prediction complete.";
         }
       } catch (error) {
-        status.textContent = "Hata: " + error.message;
+        status.textContent = "Error: " + error.message;
       } finally {
         button.disabled = false;
-        button.textContent = "Kategoriyi bul";
+        button.textContent = "Find intent";
       }
     });
   </script>
